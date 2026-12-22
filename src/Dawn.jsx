@@ -6,10 +6,14 @@ import { Theme } from '@astryxdesign/core/theme';
 import { skyTheme } from './theme';
 import { CITIES } from './cities';
 import { altitude, day, midnight, sun } from './sun';
-import { hm, span, still, useWidth } from './util';
+import { IS_TODAY, TODAY, YEAR } from './today';
+import { dayName, hm, span, still, useWidth } from './util';
 
-const DATES = { dec: ['23 December', midnight(2026, 12, 23)], mar: ['21 March', midnight(2027, 3, 21)], jun: ['21 June', midnight(2027, 6, 21)] };
-const START = 270, END = 480;
+const DATES = { now: TODAY, mar: midnight(YEAR, 3, 21), jun: midnight(YEAR, 6, 21), dec: midnight(YEAR, 12, 22) };
+const sunrises = (t0) => CITIES.map((c) => ({ ...c, rise: day(t0, c.lat, c.lon).rise })).sort((a, b) => a.rise - b.rise);
+// the opening sweep starts just before the first sunrise and stops when about half the places have sun
+const OPEN = sunrises(TODAY), HALF = Math.round(OPEN[Math.floor(OPEN.length / 2)].rise), EARLY = Math.max(240, Math.floor(OPEN[0].rise) - 5);
+const START = 240, END = 480;
 // sky colour by the sun's altitude in degrees
 const SKY = [[-18, 27, 18, 48], [-12, 48, 29, 74], [-7, 104, 45, 88], [-3.5, 178, 66, 82], [-0.8, 232, 122, 72], [3, 247, 183, 92], [9, 250, 220, 150], [25, 249, 238, 206]];
 function sky(a) {
@@ -23,10 +27,10 @@ function sky(a) {
 const LABELS = { Dong: 't', Kolkata: 'r', Delhi: 'r', Mumbai: 'l', Dwarka: 'l', Srinagar: 'l', Chennai: 'r', Kanyakumari: 'l', 'Port Blair': 'l', 'Campbell Bay': 'l', Prayagraj: 'b' };
 
 export default function Dawn() {
-  const [key, setKey] = useState('dec'), [t, setT] = useState(385), [play, setPlay] = useState(false);
+  const [key, setKey] = useState('now'), [t, setT] = useState(HALF), [play, setPlay] = useState(false);
   const [box, w] = useWidth(700), cv = useRef(null);
-  const t0 = DATES[key][1], s = sun(t0 + t * 60000);
-  const rises = useMemo(() => CITIES.map((c) => ({ ...c, rise: day(t0, c.lat, c.lon).rise })).sort((a, b) => a.rise - b.rise), [t0]);
+  const t0 = DATES[key], s = sun(t0 + t * 60000);
+  const rises = useMemo(() => sunrises(t0), [t0]);
   const first = rises[0], last = rises.at(-1), up = rises.filter((c) => c.rise <= t).length;
 
   // equirectangular, true to scale at 21 degrees north; India fills the box, sky fills the rest
@@ -55,10 +59,10 @@ export default function Dawn() {
     };
     id = requestAnimationFrame(step); return () => cancelAnimationFrame(id);
   }, [play]);
-  useEffect(() => { if (!still()) { setT(320); setPlay(true); } }, []);
+  useEffect(() => { if (!still()) { setT(EARLY); setPlay(true); } }, []);
   // the opening sweep stops where the country is split in half
   const intro = useRef(true);
-  useEffect(() => { if (intro.current && play && t >= 400) { intro.current = false; setPlay(false); } }, [t, play]);
+  useEffect(() => { if (intro.current && play && t >= HALF) { intro.current = false; setPlay(false); } }, [t, play]);
 
   // sunrise line: where the sun's upper edge meets the horizon at this minute
   const line = useMemo(() => {
@@ -71,7 +75,7 @@ export default function Dawn() {
     <header className="dawn">
       <div className="dawn-side">
         <h1>India keeps one clock and two sunrises</h1>
-        <p className="lede">On {DATES[key][0]}, {first.name} sees the sun {span(last.rise - first.rise)} before {last.name}.</p>
+        <p className="lede">{key === 'now' && IS_TODAY ? `Today, ${dayName(t0)},` : `On ${dayName(t0)},`} {first.name} sees the sun {span(last.rise - first.rise)} before {last.name}.</p>
         <Theme theme={skyTheme} mode="dark">
           <div className="controls">
             <p className="clock"><span>{hm(t)}</span> <small>am, Indian Standard Time</small></p>
@@ -80,7 +84,7 @@ export default function Dawn() {
             <div className="row">
               <Button label={play ? 'Pause' : 'Play the dawn'} variant="primary" size="lg" onClick={() => { intro.current = false; if (!play && t >= END) setT(START); setPlay(!play); }} />
               <SegmentedControl label="Date" size="lg" value={key} onChange={setKey}>
-                <SegmentedControlItem value="dec" label="23 Dec" /><SegmentedControlItem value="mar" label="21 Mar" /><SegmentedControlItem value="jun" label="21 Jun" />
+                <SegmentedControlItem value="now" label={IS_TODAY ? 'Today' : dayName(TODAY).replace(/(\w{3})\w*$/, '$1')} /><SegmentedControlItem value="mar" label="21 Mar" /><SegmentedControlItem value="jun" label="21 Jun" /><SegmentedControlItem value="dec" label="22 Dec" />
               </SegmentedControl>
             </div>
           </div>
@@ -88,7 +92,7 @@ export default function Dawn() {
       </div>
       <div className="dawn-map" ref={box} style={{ height: h }}>
         <canvas ref={cv} aria-hidden="true" />
-        <svg width={w} height={h} role="img" aria-label={`Map of ${rises.length} Indian places at ${hm(t)} am on ${DATES[key][0]}. The sun is up in ${up}.`}>
+        <svg width={w} height={h} role="img" aria-label={`Map of ${rises.length} Indian places at ${hm(t)} am on ${dayName(t0)}. The sun is up in ${up}.`}>
           <line className={bright ? 'meridian day' : 'meridian'} x1={X(82.5)} x2={X(82.5)} y1={0} y2={h} />
           <polyline className="sunline" points={line} />
           {rises.map((c) => { const on = c.rise <= t; return <circle key={c.name} className={on ? 'place on' : 'place'} cx={X(c.lon)} cy={Y(c.lat)} r={on ? 4.2 : 2.4}><title>{`${c.name}: sunrise ${hm(c.rise)} am`}</title></circle>; })}

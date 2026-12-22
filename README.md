@@ -38,7 +38,7 @@ All figures are for the 147 places in the dataset. Run `npm run findings` to pri
 
 ### Dawn Map
 
-- Drag the clock from 4:30 to 8:00 am, or play it, and watch the sunrise line cross the country on 23 December, 21 March or 21 June.
+- Opens on today's date in India. Drag the clock from 4:00 to 8:00 am, or play it, and watch the sunrise line cross the country today, on 21 March, 21 June or 22 December.
 - The background is not an illustration: each point is coloured by the sun's calculated altitude there at that minute.
 - There is no drawn border. The places themselves form the shape of the country.
 
@@ -49,12 +49,12 @@ All figures are for the 147 places in the dataset. Run `npm run findings` to pri
 
 ### A Year of Daylight
 
-- Compare any two of the 147 places, with sunrise, noon and sunset for each day.
+- Compare any two of the 147 places across the current year, with sunrise, noon and sunset for each day.
 - Move along the year by pointer, touch or arrow keys. The headline recalculates for the pair you choose.
 
 ### After the Shortest Day
 
-- Earliest sunset and latest sunrise in six cities, set against the solstice.
+- Earliest sunset and latest sunrise in six cities, set against the solstice. It shows the nearest winter, and its headline changes as each turning point passes.
 
 ### One Clock or Two
 
@@ -62,7 +62,7 @@ All figures are for the 147 places in the dataset. Run `npm run findings` to pri
 
 ### Full Table
 
-- Sunrise, solar noon and sunset for every place on 23 December, ordered east to west.
+- Sunrise, solar noon and sunset for every place on today's date, ordered east to west.
 
 ---
 
@@ -130,6 +130,8 @@ npm run build
 └── src/
     ├── cities.js               The 147 places
     ├── sun.js                  Solar position, sunrise, noon and sunset
+    ├── today.js                Today's date in India, or the one in the address
+    ├── winter.js               Winter turning points and their headline
     ├── Dawn.jsx                Dawn map
     ├── Noon.jsx                Solar noon sunburst
     ├── Year.jsx                Two places across a year
@@ -145,6 +147,8 @@ npm run build
 ## Architecture
 
 There is no server, database or API call. GitHub Pages serves the built file, and a GitHub Actions workflow reruns both checks before each deploy. `cities.js` and `sun.js` hold the data and the method, and both the page and the scripts import them, so the published figures and the charts cannot drift apart.
+
+The page reads the current date when it opens, so it stays current without a scheduled job. To see another day, add it to the address, for example `?date=2027-06-21`.
 
 For each place and day, the method is:
 
@@ -162,9 +166,9 @@ npm run validate
 npm run check:coordinates
 ```
 
-- **Sun times:** sunrise, solar noon and sunset for 1,533 combinations of place and day across 2027 agree with Astronomy Engine to within 3 seconds. The script fails if any differ by more than 30 seconds.
+- **Sun times:** sunrise, solar noon and sunset for 1,533 combinations of place and day across 2027 agree with Astronomy Engine to within 3 seconds. Because the page follows the calendar, sunrise is also spot-checked in 2026, 2028, 2032 and 2036, and stays within 4 seconds. The script fails if any time differs by more than 30 seconds.
 - **Coordinates:** 143 of the 147 places agree with GeoNames to within 15 seconds of sunrise, with a median difference of 1 second. GeoNames has no usable entry for the other four. Dong and Campbell Bay were compared with their Wikipedia coordinates instead. Kibithu and Kanyakumari have not been checked.
-- **Page:** the city menus, reduced-motion behaviour and phone width were checked in a browser. There are no automated interface tests.
+- **Page:** eight dates (including a leap day and invalid ones), the city menus, reduced-motion behaviour and phone width were checked in a browser. There are no automated interface tests.
 
 ---
 
@@ -176,7 +180,7 @@ npm run check:coordinates
 - **Kibithu's June lead over Dong is under a minute,** smaller than the uncertainty in its unchecked coordinates.
 - **Office hours are 9:00 to 5:30 on all 365 days,** weekends and holidays included, so the yearly totals are higher than an office worker would experience.
 - **Only daylight is modelled.** Twilight still gives usable light after sunset, and the figures say nothing about energy use, sleep or the difficulty of running two time zones.
-- **The dates are fixed** to winter 2026-27 and the year 2027. Other years differ by a minute or so.
+- **Averages and office-hour totals use 2027,** and the Findings above quote 2026-27 dates. The page follows today's date everywhere else, so its figures can differ from these by a day or a minute or so.
 
 ---
 
@@ -186,7 +190,7 @@ npm run check:coordinates
 - **Population weighting,** to show how many people wake before sunrise at a given clock time.
 - **Alternative proposals,** such as moving the whole country's clock forward by half an hour.
 - **Civil twilight,** to separate dark office hours from dim ones.
-- **Any date,** in place of the three on the dawn map.
+- **A date picker** on the page, in place of the `?date=` address.
 
 ---
 

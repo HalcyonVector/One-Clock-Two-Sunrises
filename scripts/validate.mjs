@@ -12,4 +12,11 @@ for (let k = 0; k < 365; k += 5) for (let i = k % 7; i < CITIES.length; i += 7) 
   worst.alt = Math.max(worst.alt, Math.abs(h.altitude - altitude(sun(+now), c.lat, c.lon, 540))); n++;
 }
 console.log(n, 'city-days. Worst error in seconds (alt in degrees):', worst);
-if (Math.max(worst.rise, worst.noon, worst.set) > 30) process.exit(1);
+// the page follows today's date, so spot-check other years too, leap years included
+let far = 0;
+for (const y of [2026, 2028, 2032, 2036]) for (let k = 0; k < 366; k += 30) for (const c of [CITIES[0], CITIES[60], CITIES.at(-1)]) {
+  const t0 = midnight(y, 1, 1) + k * 864e5, r = A.SearchRiseSet('Sun', new A.Observer(c.lat, c.lon, 0), 1, new Date(t0), 1);
+  far = Math.max(far, Math.abs((r.date - t0) / 60000 - day(t0, c.lat, c.lon).rise) * 60);
+}
+console.log('Sunrise in 2026 to 2036, worst error in seconds:', far.toFixed(1));
+if (far > 30 || Math.max(worst.rise, worst.noon, worst.set) > 30) process.exit(1);

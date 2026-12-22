@@ -4,10 +4,11 @@ import Year from './Year.jsx';
 import Solstice from './Solstice.jsx';
 import Zones from './Zones.jsx';
 import { CITIES } from './cities';
-import { day, midnight } from './sun';
-import { hm } from './util';
+import { day } from './sun';
+import { TODAY } from './today';
+import { dayName, hm } from './util';
 const A = ({ to, children }) => <a href={to} target="_blank" rel="noopener noreferrer">{children}</a>;
-const t0 = midnight(2026, 12, 23), T = [...CITIES].sort((a, b) => b.lon - a.lon).map((c) => ({ ...c, ...day(t0, c.lat, c.lon) }));
+const T = [...CITIES].sort((a, b) => b.lon - a.lon).map((c) => ({ ...c, ...day(TODAY, c.lat, c.lon) }));
 export default function App() {
   return (
     <>
@@ -22,12 +23,13 @@ export default function App() {
             <ul>
               <li>Coordinates were entered by hand. Against GeoNames, 143 of the 147 agree to within 15 seconds of sunrise; the list has no usable entry for Dong, Kibithu, Campbell Bay or Kanyakumari.</li>
               <li>Sunrise assumes a flat sea-level horizon and ordinary air. In Srinagar or Manali, mountains can hide the sun much longer.</li>
+              <li>Dates follow today in India. Averages and office-hour totals use 2027, and barely change from year to year.</li>
               <li>“First” and “last” mean among these {CITIES.length} places, not every village.</li>
               <li>Office hours are 9:00 to 5:30 every day, weekends included. This measures light, not sleep, power use or health.</li>
             </ul>
           </div>
           <details className="wrap">
-            <summary>Sunrise, noon and sunset for all {CITIES.length} places on 23 December</summary>
+            <summary>Sunrise, noon and sunset for all {CITIES.length} places on {dayName(TODAY)}</summary>
             <div className="scroll" tabIndex={0} role="region" aria-label="Sun times by place"><table><thead><tr><th scope="col">Place, east to west</th><th scope="col">Sunrise</th><th scope="col">Solar noon</th><th scope="col">Sunset</th></tr></thead>
               <tbody>{T.map((c) => <tr key={c.name}><th scope="row">{c.name}</th><td>{hm(c.rise)}</td><td>{hm(c.noon)}</td><td>{hm(c.set)}</td></tr>)}</tbody></table></div>
           </details>
