@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.claude/
+AGENTS.md
+GEMINI.md
+ROADMAP.md
+*.log
+.DS_Store

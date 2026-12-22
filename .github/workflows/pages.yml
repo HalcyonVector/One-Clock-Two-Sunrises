@@ -1,0 +1,45 @@
+name: Deploy page
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'scripts/**', 'index.html', 'vite.config.js', 'package*.json', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run check:coordinates
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          # numbered by attempt, so a re-run does not find two artifacts with one name
+          name: github-pages-${{ github.run_attempt }}
+          path: dist
+      # GitHub can take a moment to list a new artifact
+      - run: sleep 10
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

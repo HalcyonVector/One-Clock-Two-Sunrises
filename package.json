@@ -1,0 +1,39 @@
+{
+  "name": "one-clock-two-sunrises",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "validate": "node scripts/validate.mjs",
+    "check:coordinates": "node scripts/check-coordinates.mjs",
+    "findings": "node scripts/findings.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.33",
+    "@astryxdesign/theme-neutral": "^0.7.33",
+    "@fontsource/mukta": "^5.3.1",
+    "@fontsource/rozha-one": "^5.3.1",
+    "@stylexjs/stylex": "^0.19.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.33",
+    "@vitejs/plugin-react": "^6.4.0",
+    "all-the-cities": "^3.1.0",
+    "astronomy-engine": "^2.1.19",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "description": "How far one national clock drifts from the real sun across 147 Indian places",
+  "license": "MIT",
+  "author": "Sagnik (https://github.com/HalcyonVector)",
+  "homepage": "https://halcyonvector.github.io/One-Clock-Two-Sunrises/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HalcyonVector/One-Clock-Two-Sunrises.git"
+  }
+}

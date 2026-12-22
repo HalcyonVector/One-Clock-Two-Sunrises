@@ -1,0 +1,102 @@
+/* Hallmark · shape: one day, read downwards · genre: editorial · theme: custom · job: explore · idea: "the page itself passes from night through noon to night, and the sky is the data" · vibe: "a dawn train crossing the country"
+ * paper: sky colours by section · accent: oklch(0.45 0.16 15) · display: Rozha One · body: Mukta · hero: live dawn map beside a clock · nav: none · footer: four parts on night · imagery: none, computed sky · signature: dawn crossing a country drawn only by its cities
+ * axes: dark/roman-serif/warm · posture: full palette, one sky colour per section · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: R, five charts; each answers a different question and shares one scale of colour */
+/* Hallmark · waive 26b · no control on this page is ever disabled · every slider, picker and toggle here always applies to the data shown */
+:root {
+  --font-display: 'Rozha One', Georgia, serif;
+  --font-text: 'Mukta', 'Segoe UI', sans-serif;
+  --night: #1b1230; --night-2: #301d4a; --cream: #fbeed2; --mist: #d5c3d3;
+  --sun: #f7b22e; --sun-pale: #fcd377; --ink: #2b1020; --ink-2: #5a3040;
+  --day: #f9e6c4; --madder: #a3203f; --rose: #ee9a72; --dusk: #6b2450; --hair: #2b102033;
+  --veil: #fbeed22e; --halo-night: #1b1230b0; --halo-day: #fbeed2b0;
+}
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--night); color: var(--cream); font: 400 17px/1.55 var(--font-text); font-variant-numeric: tabular-nums; }
+#root { --font-family-body: var(--font-text); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; color: inherit; }
+h1 { font-size: clamp(42px, 4.9vw, 74px); line-height: 1.03; }
+h2 { font-size: clamp(32px, 4.2vw, 56px); line-height: 1.08; max-width: 19ch; }
+h3 { font: 600 17px/1.4 var(--font-text); margin: 0 0 8px; color: inherit; }
+main, footer { font: 400 17px/1.55 var(--font-text); color: var(--ink); }
+p { margin: 0; color: inherit; font: inherit; }
+li, th, td, summary { color: inherit; font-size: inherit; line-height: inherit; } ul { margin: 0; padding: 0; list-style: none; }
+.lede { font: 400 20px/1.45 var(--font-text); max-width: 46ch; margin-top: 16px; }
+.say { font-size: 18px; max-width: 68ch; margin-top: 24px; }
+strong { font-weight: 600; }
+svg { display: block; overflow: visible; }
+svg text { font-family: var(--font-text); font-size: 15px; fill: currentColor; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.dawn { background: var(--night); color: var(--cream); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.dawn-side { padding: 48px 40px 32px max(24px, calc((100vw - 1400px) / 2)); display: flex; flex-direction: column; justify-content: center; gap: 0; }
+.dawn .lede { color: var(--mist); }
+.controls { margin-top: 32px; }
+.clock span { font: 400 clamp(64px, 7.4vw, 108px)/1 var(--font-display); color: var(--sun-pale); }
+.clock small { font-size: 17px; color: var(--mist); display: inline-block; }
+.count { margin: 8px 0 24px; font-size: 18px; color: var(--cream); }
+.dawn-map { position: relative; min-width: 0; overflow: clip; }
+.dawn-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dawn-map svg { position: relative; }
+.mapnote { grid-column: 2; padding: 12px 24px 24px 0; font-size: 15px; color: var(--mist); max-width: 75ch; }
+.place { fill: var(--cream); } .place.on { fill: var(--ink); stroke: var(--cream); stroke-width: 1.2; }
+.sunline { fill: none; stroke: var(--cream); stroke-width: 2; } .meridian { stroke: var(--cream); stroke-width: 1; opacity: .6; } .meridian.day { stroke: var(--ink); }
+.lab { fill: var(--cream) !important; font-weight: 600; paint-order: stroke; stroke: var(--halo-night); stroke-width: 3px; stroke-linejoin: round; }
+.lab.day { fill: var(--ink) !important; stroke: var(--halo-day); }
+
+.noon { background: var(--sun); padding-block: 88px 80px; }
+.noon .lede { color: var(--ink); }
+.burst { margin-top: 12px; }
+.ray { stroke: var(--ink); stroke-width: 1; opacity: .45; } .ray.big { stroke-width: 2.5; opacity: 1; } .ray.hot { stroke: var(--madder); stroke-width: 6; opacity: 1; }
+.swing { fill: var(--day); } .disc { fill: var(--ink); } .hour { fill: var(--cream) !important; font-weight: 600; }
+.end { font-weight: 600; font-size: 16px !important; }
+.picker { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 28px; }
+.picker button { font: 600 16px/1 var(--font-text); color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 4px; min-height: 44px; padding: 0 16px; cursor: pointer; touch-action: manipulation; }
+.picker button:hover { background: var(--sun-pale); } .picker button:active { background: var(--day); }
+.picker button[aria-pressed=true] { background: var(--ink); color: var(--cream); }
+.noon .say { margin-inline: auto; }
+
+.year { background: var(--day); padding-block: 88px; }
+.year-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; margin-bottom: 36px; }
+.who { flex: 1 1 170px; }
+.band { fill: var(--sun); } .edge { fill: none; stroke: var(--madder); stroke-width: 3; }
+.mid { fill: none; stroke: var(--ink); stroke-width: 2; } .mid.b { stroke: var(--madder); }
+.grid { stroke: var(--hair); } .cross { stroke: var(--ink); stroke-width: 1.5; }
+.pt { fill: var(--sun); stroke: var(--ink); stroke-width: 2; } .pt.b { fill: var(--madder); stroke: var(--day); }
+.year svg { touch-action: pan-y; cursor: crosshair; }
+
+.solstice { background: var(--rose); padding-block: 88px; }
+.solstice h2 { max-width: 24ch; } .solstice .lede { margin-bottom: 40px; }
+.sol { stroke: var(--ink); stroke-width: 1.5; } .strong { font-weight: 600; }
+.town { font-family: var(--font-display) !important; font-size: 22px !important; }
+.gap { stroke: var(--ink); stroke-width: 6; } .dusk { fill: var(--dusk); stroke: var(--rose); stroke-width: 2; } .morn { fill: var(--day); stroke: var(--ink); stroke-width: 3; }
+.key i { display: inline-block; width: 15px; height: 15px; border-radius: 50%; vertical-align: -2px; } .k1 { background: var(--dusk); } .k2 { background: var(--day); border: 3px solid var(--ink); margin-left: 12px; }
+
+.zones { background: var(--dusk); color: var(--cream); padding-block: 88px; }
+.zones .year-head p { margin-bottom: 16px; }
+.track { stroke: var(--veil); stroke-width: 1; } .dark { fill: var(--night); } .office { stroke: var(--cream); stroke-width: 2; }
+.border { stroke: var(--sun); stroke-width: 2; } .set { fill: var(--sun); stroke: var(--dusk); stroke-width: 2; }
+.num { font-family: var(--font-display) !important; font-size: 28px !important; }
+.halo { paint-order: stroke; stroke: var(--dusk); stroke-width: 5px; stroke-linejoin: round; }
+.slide, .dark { transition: transform 700ms cubic-bezier(.2, .8, .2, 1); }
+
+.method { background: var(--night-2); color: var(--cream); padding-block: 72px; }
+.cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; }
+.method h2 { margin-bottom: 16px; } .method li + li { margin-top: 12px; } .method li { max-width: 65ch; }
+details { margin-top: 40px; } summary { cursor: pointer; font-weight: 600; min-height: 44px; display: list-item; padding-block: 8px; }
+.scroll { max-height: 420px; overflow: auto; } table { border-collapse: collapse; width: 100%; }
+th, td { text-align: right; padding: 8px 12px; border-bottom: 1px solid var(--veil); font-weight: 400; } th:first-child { text-align: left; } thead th { position: sticky; top: 0; background: var(--night-2); font-weight: 600; }
+footer { background: var(--night); color: var(--mist); padding-block: 56px 32px; }
+.foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } footer h3, footer strong { color: var(--cream); } footer li + li { margin-top: 8px; }
+footer a { color: var(--sun-pale); text-decoration: underline; text-underline-offset: 3px; } footer a:hover { color: var(--cream); }
+.bar { grid-column: 1 / -1; border-top: 1px solid var(--veil); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.bar a { margin-left: 8px; }
+
+@media (max-width: 860px) {
+  .dawn, .year-head, .cols, .foot { grid-template-columns: minmax(0, 1fr); }
+  .dawn-side { padding: 32px 20px 24px; } .mapnote { grid-column: 1; padding: 12px 20px 24px; }
+  .wrap { padding-inline: 20px; } .noon, .year, .solstice, .zones { padding-block: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .slide, .dark { transition: none; } }

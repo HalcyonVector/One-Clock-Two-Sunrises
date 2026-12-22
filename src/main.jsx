@@ -1,0 +1,11 @@
+import '@astryxdesign/core/reset.css';
+import '@astryxdesign/core/astryx.css';
+import '@fontsource/rozha-one/latin-400.css';
+import '@fontsource/mukta/latin-400.css';
+import '@fontsource/mukta/latin-600.css';
+import './page.css';
+import { createRoot } from 'react-dom/client';
+import { Theme } from '@astryxdesign/core/theme';
+import { skyTheme } from './theme';
+import App from './App.jsx';
+createRoot(document.getElementById('root')).render(<Theme theme={skyTheme} mode="light"><App /></Theme>);
