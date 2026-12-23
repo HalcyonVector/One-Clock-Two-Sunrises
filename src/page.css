@@ -94,6 +94,13 @@ footer a { color: var(--sun-pale); text-decoration: underline; text-underline-of
 .bar { grid-column: 1 / -1; border-top: 1px solid var(--veil); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .bar a { margin-left: 8px; }
 
+/* The built page, before a script has measured the charts: they scale to fit and the map keeps its usual shape. */
+.unmeasured svg { max-width: 100%; height: auto; }
+.dawn-map.unmeasured { width: 100%; aspect-ratio: 1 / 0.98; min-height: 560px; max-height: 760px; } .dawn-map.unmeasured svg { width: 100%; height: 100%; }
+@media (max-width: 559px) { .dawn-map.unmeasured { aspect-ratio: 1 / 1.12; min-height: 0; } }
+/* It was built on another day: hold back whatever depends on the date until it is worked out again. */
+.other-day :is(.dawn .lede, .controls, .dawn-map, .year h2, .year svg, .year .say, .solstice h2, .solstice svg, .solstice .say, .method details) { visibility: hidden; }
+
 @media (max-width: 860px) {
   .dawn, .year-head, .cols, .foot { grid-template-columns: minmax(0, 1fr); }
   .dawn-side { padding: 32px 20px 24px; } .mapnote { grid-column: 1; padding: 12px 20px 24px; }

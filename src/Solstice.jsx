@@ -3,7 +3,7 @@ import { MONTH, TODAY, YEAR } from './today';
 import { winter } from './winter';
 import { dayName, hm, useWidth } from './util';
 export default function Solstice() {
-  const [box, w] = useWidth(1100), small = w < 640;
+  const [box, w, fit] = useWidth(1100), small = w < 640;
   const { N, rows, sol, title } = useMemo(() => winter(YEAR, MONTH, TODAY), []);
   const L = small ? 4 : 150, step = small ? 84 : 72, top = 58, h = top + step * rows.length, X = (k) => L + k / (N - 1) * (w - L - 60) + (small ? 26 : 0);
   const S = X(sol.k), D = (t) => dayName(t).replace(/(\w{3})\w*$/, '$1');
@@ -12,8 +12,8 @@ export default function Solstice() {
       <div className="wrap">
         <h2>{title}</h2>
         <p className="lede">Evenings turn first, then the day, then mornings. The farther south, the longer the wait.</p>
-        <div ref={box}>
-          <svg width={w} height={h} role="img" aria-label={rows.map((r) => `${r.name}: earliest sunset ${dayName(r.dusk.t)}, latest sunrise ${dayName(r.dawn.t)}`).join('. ')}>
+        <div ref={box} className={fit}>
+          <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={rows.map((r) => `${r.name}: earliest sunset ${dayName(r.dusk.t)}, latest sunrise ${dayName(r.dawn.t)}`).join('. ')}>
             <line className="sol" x1={S} x2={S} y1={30} y2={h - 14} /><text className="ax strong" x={S} y={20} textAnchor="middle">Shortest day, {D(sol.t)}</text>
             {rows.map((r, i) => { const y = top + i * step + (small ? 34 : 22), a = X(r.dusk.k), b = X(r.dawn.k); return (
               <g key={r.name}>

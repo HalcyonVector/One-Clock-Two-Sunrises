@@ -8,7 +8,7 @@ import { hm, useWidth } from './util';
 const LINE = 89 + 52 / 60, OFFICE = 1050;
 const ROWS = ['Dibrugarh', 'Kohima', 'Imphal', 'Port Blair', 'Aizawl', 'Guwahati', 'Dhubri', 'Cooch Behar', 'Kolkata'];
 export default function Zones() {
-  const [z, setZ] = useState('one'), [box, w] = useWidth(1100), small = w < 640;
+  const [z, setZ] = useState('one'), [box, w, fit] = useWidth(1100), small = w < 640;
   const rows = useMemo(() => ROWS.map((n) => {
     const c = city(n), east = c.lon > LINE; let now = 0, then = 0;
     for (let k = 0; k < 365; k++) { const s = day(midnight(2027, 1, 1) + k * 864e5, c.lat, c.lon).set; now += Math.max(0, OFFICE - s); then += Math.max(0, OFFICE - s - (east ? 60 : 0)); }
@@ -27,8 +27,8 @@ export default function Zones() {
             <Theme theme={skyTheme} mode="dark"><SegmentedControl label="Number of clocks" size="lg" value={z} onChange={setZ}><SegmentedControlItem value="one" label="One clock" /><SegmentedControlItem value="two" label="Two clocks" /></SegmentedControl></Theme>
           </div>
         </div>
-        <div ref={box}>
-          <svg width={w} height={h} role="img" aria-label={`Clock time of sunset on 22 December with ${two ? 'two clocks' : 'one clock'}. ` + rows.map((r) => `${r.name} ${hm(r.set - 720 + (two && r.east ? 60 : 0))} pm`).join(', ')}>
+        <div ref={box} className={fit}>
+          <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`Clock time of sunset on 22 December with ${two ? 'two clocks' : 'one clock'}. ` + rows.map((r) => `${r.name} ${hm(r.set - 720 + (two && r.east ? 60 : 0))} pm`).join(', ')}>
             <text className="ax strong" x={E} y={18} textAnchor="middle">Office closes 5:30 pm</text>
             {!small && <text className="ax strong" x={w} y={18} textAnchor="end">Dark office hours a year</text>}
             {small && <text className="ax strong" x={w} y={38} textAnchor="end">Dark h/yr</text>}

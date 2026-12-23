@@ -122,6 +122,7 @@ npm run build
 ├── .github/workflows/pages.yml   Checks, build and deploy
 ├── index.html
 ├── vite.config.js
+├── prerender.js                Writes the page's text and charts into the built HTML
 ├── docs/screenshots/
 ├── scripts/
 │   ├── validate.mjs            Sun times against Astronomy Engine
@@ -138,6 +139,7 @@ npm run build
     ├── Solstice.jsx            Earliest sunset and latest sunrise
     ├── Zones.jsx               One clock or two
     ├── App.jsx                 Page, method notes, table and footer
+    ├── Page.jsx                The page in its theme, shared by the build and the browser
     ├── page.css
     └── themes/                 Astryx theme source and its built files
 ```
@@ -148,7 +150,7 @@ npm run build
 
 There is no server, database or API call. GitHub Pages serves the built file, and a GitHub Actions workflow reruns both checks before each deploy. `cities.js` and `sun.js` hold the data and the method, and both the page and the scripts import them, so the published figures and the charts cannot drift apart.
 
-The page reads the current date when it opens, so it stays current without a scheduled job. To see another day, add it to the address, for example `?date=2027-06-21`.
+The build writes the page's text and charts into the HTML, so they show before the script runs. That copy holds the day it was built on. The page reads the current date when it opens, and on any other day it hides the parts that depend on the date until it has worked them out again, so it stays current without a scheduled job. To see another day, add it to the address, for example `?date=2027-06-21`.
 
 For each place and day, the method is:
 

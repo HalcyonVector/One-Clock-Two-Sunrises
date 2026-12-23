@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-astryx-theme="sky" data-astryx-scheme="light">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#1b1230">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One Clock, Two Sunrises</title>
 <meta name="claude:search" content="An interactive data story about Indian Standard Time and the real sun. Drag a clock to watch dawn cross a map of 147 Indian places, see true noon for each city as rays of a sunburst, compare two cities across a year of daylight, and test a proposed second time zone for the northeast. Colours follow the sky from night to noon to dusk.">
+<script>
+// the page holds the day it was built on; for any other day, hide the parts that depend on the date until they are redrawn
+{ const { dataset, classList } = document.documentElement;
+  if (dataset.built && (dataset.built !== new Date(Date.now() + 198e5).toISOString().slice(0, 10) || /[?&]date=/.test(location.search))) classList.add('other-day'); }
+</script>
 </head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<body><div id="root"></div><noscript>The controls and the dawn map need JavaScript. Without it, the page shows the day it was last built.</noscript><script type="module" src="/src/main.jsx"></script></body>
 </html>

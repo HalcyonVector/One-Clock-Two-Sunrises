@@ -10,7 +10,7 @@ const names = CITIES.map((c) => c.name).sort();
 const year = (n) => { const c = city(n); return Array.from({ length: N }, (_, k) => day(t0 + k * 864e5, c.lat, c.lon)); };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export default function Year() {
-  const [a, setA] = useState('Dibrugarh'), [b, setB] = useState('Dwarka'), [k, setK] = useState(NOW), [box, w] = useWidth(1100);
+  const [a, setA] = useState('Dibrugarh'), [b, setB] = useState('Dwarka'), [k, setK] = useState(NOW), [box, w, fit] = useWidth(1100);
   const A = useMemo(() => year(a), [a]), B = useMemo(() => year(b), [b]);
   const L = 48, h = w < 640 ? 420 : 520, top = 12, bot = 34;
   const X = (i) => L + i / LAST * (w - L - 4), Y = (m) => top + (m - 225) / (1200 - 225) * (h - top - bot);
@@ -29,8 +29,8 @@ export default function Year() {
             <div className="who b"><Selector label="Outlined band" options={names} value={b} onChange={setB} hasSearch size="lg" /></div>
           </div>
         </div>
-        <div ref={box}>
-          <svg width={w} height={h} tabIndex={0} role="slider" aria-label="Day of the year" aria-valuemin={1} aria-valuemax={N} aria-valuenow={k + 1} aria-valuetext={`${dayName(t0 + k * 864e5)}: ${a} ${hm(A[k].rise)} to ${hm(A[k].set)}, ${b} ${hm(B[k].rise)} to ${hm(B[k].set)}`} onPointerMove={move} onPointerDown={move} onKeyDown={key}>
+        <div ref={box} className={fit}>
+          <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} tabIndex={0} role="slider" aria-label="Day of the year" aria-valuemin={1} aria-valuemax={N} aria-valuenow={k + 1} aria-valuetext={`${dayName(t0 + k * 864e5)}: ${a} ${hm(A[k].rise)} to ${hm(A[k].set)}, ${b} ${hm(B[k].rise)} to ${hm(B[k].set)}`} onPointerMove={move} onPointerDown={move} onKeyDown={key}>
             <path className="band" d={band(A)} />
             <path className="edge" d={path(B, 'rise')} /><path className="edge" d={path(B, 'set')} />
             <path className="mid" d={path(A, 'noon')} /><path className="mid b" d={path(B, 'noon')} />

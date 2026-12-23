@@ -6,7 +6,7 @@ import { hm, useWidth } from './util';
 const NAMED = ['Dong', 'Dibrugarh', 'Guwahati', 'Kolkata', 'Bhubaneswar', 'Prayagraj', 'Chennai', 'Delhi', 'Mumbai', 'Bhuj', 'Dwarka'];
 const FEW = ['Dong', 'Guwahati', 'Kolkata', 'Prayagraj', 'Delhi', 'Mumbai', 'Dwarka'];
 export default function Noon() {
-  const [box, w] = useWidth(1100), [pick, setPick] = useState('Prayagraj');
+  const [box, w, fit] = useWidth(1100), [pick, setPick] = useState('Prayagraj');
   const data = useMemo(() => CITIES.map((c) => {
     let lo = 1e9, hi = 0, sum = 0;
     for (let k = 0; k < 365; k++) { const n = day(midnight(2027, 1, 1) + k * 864e5, c.lat, c.lon).noon; lo = Math.min(lo, n); hi = Math.max(hi, n); sum += n; }
@@ -23,8 +23,8 @@ export default function Noon() {
       <div className="wrap">
         <h2>Twelve o’clock is only noon near Prayagraj</h2>
         <p className="lede">Each ray points to the clock time when the sun is highest over one place. One degree is one minute.</p>
-        <div ref={box} className="burst">
-          <svg width={w} height={h} role="img" aria-label="Sunburst of average solar noon by place, from 11:02 am at Dong to 12:54 pm at Dwarka">
+        <div ref={box} className={fit ? 'burst unmeasured' : 'burst'}>
+          <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Sunburst of average solar noon by place, from 11:02 am at Dong to 12:54 pm at Dwarka">
             <path className="swing" d={wedge(c.lo, c.hi, r0, R)} />
             {data.map((d) => { const [x1, y1] = P(d.mean, r0), [x2, y2] = P(d.mean, names.includes(d.name) ? R : R * 0.86); return <line key={d.name} className={d.name === pick ? 'ray hot' : names.includes(d.name) ? 'ray big' : 'ray'} x1={x1} y1={y1} x2={x2} y2={y2} />; })}
             <path className="disc" d={`M${cx - r0 + 8} ${cy}A${r0 - 8} ${r0 - 8} 0 0 1 ${cx + r0 - 8} ${cy}Z`} />

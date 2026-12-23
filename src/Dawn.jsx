@@ -28,7 +28,7 @@ const LABELS = { Dong: 't', Kolkata: 'r', Delhi: 'r', Mumbai: 'l', Dwarka: 'l', 
 
 export default function Dawn() {
   const [key, setKey] = useState('now'), [t, setT] = useState(HALF), [play, setPlay] = useState(false);
-  const [box, w] = useWidth(700), cv = useRef(null);
+  const [box, w, fit] = useWidth(700), cv = useRef(null);
   const t0 = DATES[key], s = sun(t0 + t * 60000);
   const rises = useMemo(() => sunrises(t0), [t0]);
   const first = rises[0], last = rises.at(-1), up = rises.filter((c) => c.rise <= t).length;
@@ -90,9 +90,9 @@ export default function Dawn() {
           </div>
         </Theme>
       </div>
-      <div className="dawn-map" ref={box} style={{ height: h }}>
+      <div className={fit ? 'dawn-map unmeasured' : 'dawn-map'} ref={box} style={fit ? undefined : { height: h }}>
         <canvas ref={cv} aria-hidden="true" />
-        <svg width={w} height={h} role="img" aria-label={`Map of ${rises.length} Indian places at ${hm(t)} am on ${dayName(t0)}. The sun is up in ${up}.`}>
+        <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`Map of ${rises.length} Indian places at ${hm(t)} am on ${dayName(t0)}. The sun is up in ${up}.`}>
           <line className={bright ? 'meridian day' : 'meridian'} x1={X(82.5)} x2={X(82.5)} y1={0} y2={h} />
           <polyline className="sunline" points={line} />
           {rises.map((c) => { const on = c.rise <= t; return <circle key={c.name} className={on ? 'place on' : 'place'} cx={X(c.lon)} cy={Y(c.lat)} r={on ? 4.2 : 2.4}><title>{`${c.name}: sunrise ${hm(c.rise)} am`}</title></circle>; })}

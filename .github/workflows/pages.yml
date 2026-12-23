@@ -3,7 +3,7 @@ name: Deploy page
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'scripts/**', 'index.html', 'vite.config.js', 'package*.json', '.github/workflows/pages.yml']
+    paths: ['src/**', 'scripts/**', 'index.html', 'prerender.js', 'vite.config.js', 'package*.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:

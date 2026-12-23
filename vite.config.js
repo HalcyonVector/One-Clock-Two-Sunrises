@@ -5,4 +5,9 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 const escapeFFFD = { name: 'escape-fffd', enforce: 'post', generateBundle: { order: 'pre', handler(_, bundle) {
   for (const f of Object.values(bundle)) if (f.type === 'chunk') f.code = f.code.replaceAll('\uFFFD', '\\uFFFD');
 } } };
-export default defineConfig({ plugins: [react(), escapeFFFD, viteSingleFile()], build: { assetsInlineLimit: 1e8 } });
+// the second build, for prerender.js, only makes a script for Node
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: isSsrBuild ? [react()] : [react(), escapeFFFD, viteSingleFile()],
+  ssr: { noExternal: [/^@astryxdesign/, /^@stylexjs/] },
+  build: { assetsInlineLimit: 1e8 },
+}));
