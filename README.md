@@ -140,7 +140,8 @@ npm run build
     ├── Zones.jsx               One clock or two
     ├── App.jsx                 Page, method notes, table and footer
     ├── Page.jsx                The page in its theme, shared by the build and the browser
-    ├── page.css
+    ├── page.css                Imports the files in styles/
+    ├── styles/                 The page's styles, by section
     └── themes/                 Astryx theme source and its built files
 ```
 
