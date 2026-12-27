@@ -10,3 +10,4 @@ src/themes/sky.variants.d.ts
 *.json
 *.md
 *.html
+*.yml
