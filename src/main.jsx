@@ -8,7 +8,8 @@ import { flushSync } from 'react-dom';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Page } from './Page.jsx';
 import { DAY } from './today';
-const root = document.getElementById('root'), html = document.documentElement;
+const root = document.getElementById('root'),
+  html = document.documentElement;
 // the built page holds one day; keep it if that is the day to show, and draw afresh if not
 if (html.dataset.built === DAY) hydrateRoot(root, <Page />);
 else flushSync(() => createRoot(root).render(<Page />));

@@ -1,0 +1,12 @@
+# Built output, generated themes, saved data and prose are left exactly as written.
+dist/
+public/
+src/themes/sky.css
+src/themes/sky.css.d.ts
+src/themes/sky.d.ts
+src/themes/sky.js
+src/themes/sky.variants.d.ts
+*.d.ts
+*.json
+*.md
+*.html
