@@ -101,6 +101,7 @@ export default function Dawn() {
         im.data[p++] = 255;
       }
     g.putImageData(im, 0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the scale values follow w and h, the sun's position follows t0
   }, [t, t0, w, h]);
 
   useEffect(() => {
@@ -121,6 +122,7 @@ export default function Dawn() {
     };
     id = requestAnimationFrame(step);
     return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- t is only the starting point; adding it would restart every frame
   }, [play]);
   useEffect(() => {
     if (!still()) {
@@ -145,11 +147,13 @@ export default function Dawn() {
         b = 130;
       for (let i = 0; i < 26; i++) {
         const m = (a + b) / 2;
-        altitude(s, lat, m, t) > -0.833 ? (b = m) : (a = m);
+        if (altitude(s, lat, m, t) > -0.833) b = m;
+        else a = m;
       }
       pts.push(`${X(a).toFixed(1)},${Y(lat).toFixed(1)}`);
     }
     return pts.join(' ');
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the scale values follow w and h, the sun's position follows t0
   }, [t, t0, w]);
 
   return (
